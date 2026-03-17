@@ -1,0 +1,12 @@
+# Ignore database file/folder
+database/
+
+# Ignore document exports and temp files
+*.docx
+*.pdf
+~$*
+
+# Ignore IDE/editor configs
+.vscode/
+__pycache__/
+*.pyc

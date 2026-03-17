@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: #f4f4f4;
+    }
+
+    /* Estilos para o dashboard */
+    #dashboard {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #333;
+      color: white;
+      padding: 20px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar h3 {
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin-bottom: 10px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #555;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    .main-content h2 {
+      margin-bottom: 20px;
+    }
+
+    #userManagement {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #userList {
+      list-style: none;
+      padding: 0;
+    }
+
+    .user-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .user-item button {
+      margin-left: 10px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background: #ffc107;
+      color: white;
+    }
+
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div id="dashboard">
+    <div class="sidebar">
+      <h3>Menu</h3>
+      <ul>
+        <li><a href="#" id="manageUsers">Gerenciar Usuários</a></li>
+        <li><a href="#" id="logout">Logout</a></li>
+      </ul>
+    </div>
+    <div class="main-content">
+      <h2>Bem-vindo ao Dashboard</h2>
+      <div id="userManagement" style="display: none;">
+        <h3>Usuários Cadastrados</h3>
+        <ul id="userList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Verifica se o usuário está logado
+    const loggedUser = JSON.parse(sessionStorage.getItem('loggedUser'));
+    if (!loggedUser) {
+      window.location.href = 'login.htm';
+    }
+
+    // Elementos do dashboard
+    const manageUsers = document.getElementById("manageUsers");
+    const logout = document.getElementById("logout");
+    const userManagement = document.getElementById("userManagement");
+    const userList = document.getElementById("userList");
+
+    manageUsers.addEventListener("click", function(event) {
+      event.preventDefault();
+      userManagement.style.display = "block";
+      renderUsers();
+    });
+
+    logout.addEventListener("click", function(event) {
+      event.preventDefault();
+      sessionStorage.removeItem('loggedUser');
+      window.location.href = 'login.htm';
+    });
+
+    function renderUsers() {
+      userList.innerHTML = "";
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      users.forEach((user, index) => {
+        const li = document.createElement("li");
+        li.className = "user-item";
+        li.innerHTML = `
+          <span>${user.name} (${user.email})</span>
+          <div>
+            <button class="edit-btn" onclick="editUser(${index})">Editar</button>
+            <button class="delete-btn" onclick="deleteUser(${index})">Deletar</button>
+          </div>
+        `;
+        userList.appendChild(li);
+      });
+    }
+
+    function editUser(index) {
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const user = users[index];
+      const newName = prompt("Novo nome:", user.name);
+      const newEmail = prompt("Novo e-mail:", user.email);
+      const newSenha = prompt("Nova senha:", user.senha);
+      if (newName && newEmail && newSenha) {
+        users[index] = {name: newName, email: newEmail, senha: newSenha};
+        localStorage.setItem("users", JSON.stringify(users));
+        renderUsers();
+      }
+    }
+
+    function deleteUser(index) {
+      if (confirm("Tem certeza que deseja deletar este usuário?")) {
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        users.splice(index, 1);
+        localStorage.setItem("users", JSON.stringify(users));
+        renderUsers();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html> <!-- Declara o tipo de documento como HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma da página como português brasileiro -->
+<head>
+  <meta charset="UTF-8" /> <!-- Define a codificação de caracteres como UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Configura a viewport para responsividade em dispositivos móveis -->
+  <title>Tela de Login</title> <!-- Título da página exibido na aba do navegador -->
+  <!-- Início da seção de estilos CSS -->
+  <style>
+    * { /* Reseta margens, preenchimentos e define box-sizing para todos os elementos */
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body { /* Estiliza o corpo da página com altura total, centralização e fundo gradiente */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+
+    .login-container { /* Estiliza o container do formulário de login */
+      background: #fff;
+      padding: 40px;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-container h2 { /* Estiliza o título do formulário */
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .input-group { /* Estiliza os grupos de entrada */
+      margin-bottom: 18px;
+    }
+
+    .input-group label { /* Estiliza os rótulos dos campos */
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .input-group input { /* Estiliza os campos de entrada */
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus { /* Estiliza o foco nos campos de entrada */
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+
+    .btn-login { /* Estiliza o botão de login */
+      width: 100%;
+      padding: 12px;
+      background: #6d28d9;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover { /* Estiliza o hover do botão */
+      background: #5b21b6;
+    }
+
+    .extra-options { /* Estiliza as opções extras */
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .extra-options a { /* Estiliza os links nas opções extras */
+      color: #6d28d9;
+      text-decoration: none;
+    }
+
+    .extra-options a:hover { /* Estiliza o hover dos links */
+      text-decoration: underline;
+    }
+
+    .register-form { /* Estiliza o formulário de registro (inicialmente oculto) */
+      display: none;
+    }
+
+    .message { /* Estiliza a área de mensagens */
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .success { /* Estiliza mensagens de sucesso */
+      color: green;
+    }
+
+    .error { /* Estiliza mensagens de erro */
+      color: red;
+    }
+  </style>
+</head>
+<body> <!-- Início do corpo da página -->
+
+  <div class="login-container" id="loginContainer"> <!-- Container principal do formulário -->
+    <h2>Login</h2> <!-- Título do formulário -->
+
+    <form id="loginForm"> <!-- Formulário de login -->
+      <div class="input-group"> <!-- Grupo para o campo de e-mail -->
+        <label for="email">E-mail</label> <!-- Rótulo do campo -->
+        <input type="email" id="email" placeholder="Digite seu e-mail" required /> <!-- Campo de entrada de e-mail -->
+      </div>
+
+      <div class="input-group"> <!-- Grupo para o campo de senha -->
+        <label for="senha">Senha</label> <!-- Rótulo do campo -->
+        <input type="password" id="senha" placeholder="Digite sua senha" required /> <!-- Campo de entrada de senha -->
+      </div>
+
+      <button type="submit" class="btn-login">Entrar</button> <!-- Botão de envio do formulário -->
+    </form>
+
+    <form id="registerForm" class="register-form"> <!-- Formulário de registro (oculto inicialmente) -->
+      <div class="input-group"> <!-- Grupo para o campo de nome -->
+        <label for="regName">Nome</label> <!-- Rótulo do campo -->
+        <input type="text" id="regName" placeholder="Digite seu nome" required /> <!-- Campo de entrada de nome -->
+      </div>
+      <div class="input-group"> <!-- Grupo para o campo de e-mail no registro -->
+        <label for="regEmail">E-mail</label> <!-- Rótulo do campo -->
+        <input type="email" id="regEmail" placeholder="Digite seu e-mail" required /> <!-- Campo de entrada de e-mail -->
+      </div>
+      <div class="input-group"> <!-- Grupo para o campo de senha no registro -->
+        <label for="regSenha">Senha</label> <!-- Rótulo do campo -->
+        <input type="password" id="regSenha" placeholder="Digite sua senha" required /> <!-- Campo de entrada de senha -->
+      </div>
+      <div class="input-group"> <!-- Grupo para o campo de confirmação de senha -->
+        <label for="regConfirmSenha">Confirmar Senha</label> <!-- Rótulo do campo -->
+        <input type="password" id="regConfirmSenha" placeholder="Confirme sua senha" required /> <!-- Campo de entrada de confirmação -->
+      </div>
+      <button type="submit" class="btn-login">Cadastrar</button> <!-- Botão de envio do formulário de registro -->
+      <p style="text-align: center; margin-top: 10px;"><a href="#" id="backToLogin">Voltar ao Login</a></p> <!-- Link para voltar ao login -->
+    </form>
+
+    <div class="extra-options"> <!-- Div para opções extras -->
+      <p><a href="#">Esqueci minha senha</a></p> <!-- Link para recuperação de senha (não funcional) -->
+      <p><a href="#" id="registerLink">Não tem conta? Cadastre-se</a></p> <!-- Link para alternar para registro -->
+    </div>
+
+    <div id="message" class="message"></div> <!-- Div para exibir mensagens -->
+  </div>
+
+  <script> <!-- Início da seção de JavaScript -->
+    const loginForm = document.getElementById("loginForm"); // Obtém o elemento do formulário de login
+    const registerForm = document.getElementById("registerForm"); // Obtém o elemento do formulário de registro
+    const registerLink = document.getElementById("registerLink"); // Obtém o link para alternar para registro
+    const backToLogin = document.getElementById("backToLogin"); // Obtém o link para voltar ao login
+    const message = document.getElementById("message"); // Obtém o elemento para exibir mensagens
+
+    registerLink.addEventListener("click", function(event) { // Adiciona evento de clique ao link de registro
+      event.preventDefault(); // Previne o comportamento padrão do link
+      loginForm.style.display = "none"; // Oculta o formulário de login
+      registerForm.style.display = "block"; // Mostra o formulário de registro
+      message.textContent = ""; // Limpa mensagens
+    });
+
+    backToLogin.addEventListener("click", function(event) { // Adiciona evento de clique ao link de voltar
+      event.preventDefault(); // Previne o comportamento padrão do link
+      registerForm.style.display = "none"; // Oculta o formulário de registro
+      loginForm.style.display = "block"; // Mostra o formulário de login
+      message.textContent = ""; // Limpa mensagens
+    });
+
+    loginForm.addEventListener("submit", function(event) { // Adiciona evento de envio ao formulário de login
+      event.preventDefault(); // Previne o envio padrão do formulário
+
+      const email = document.getElementById("email").value; // Obtém o valor do e-mail
+      const senha = document.getElementById("senha").value; // Obtém o valor da senha
+
+      let users = JSON.parse(localStorage.getItem("users")) || []; // Carrega usuários do localStorage
+      const user = users.find(u => u.email === email && u.senha === senha); // Busca usuário correspondente
+
+      if (user) { // Se usuário encontrado
+        sessionStorage.setItem('loggedUser', JSON.stringify(user)); // Armazena usuário logado
+        window.location.href = 'dashboard.htm'; // Redireciona para dashboard
+      } else { // Se não encontrado
+        message.textContent = "E-mail ou senha inválidos."; // Mensagem de erro
+        message.className = "message error"; // Classe de erro
+      }
+    });
+
+    registerForm.addEventListener("submit", function(event) { // Adiciona evento de envio ao formulário de registro
+      event.preventDefault(); // Previne o envio padrão do formulário
+
+      const name = document.getElementById("regName").value; // Obtém o valor do nome
+      const email = document.getElementById("regEmail").value; // Obtém o valor do e-mail
+      const senha = document.getElementById("regSenha").value; // Obtém o valor da senha
+      const confirmSenha = document.getElementById("regConfirmSenha").value; // Obtém o valor da confirmação
+
+      if (senha !== confirmSenha) { // Verifica se senhas coincidem
+        message.textContent = "As senhas não coincidem."; // Mensagem de erro
+        message.className = "message error"; // Classe de erro
+        return; // Sai da função
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || []; // Carrega usuários do localStorage
+      if (users.find(u => u.email === email)) { // Verifica se e-mail já existe
+        message.textContent = "E-mail já cadastrado."; // Mensagem de erro
+        message.className = "message error"; // Classe de erro
+        return; // Sai da função
+      }
+
+      users.push({name, email, senha}); // Adiciona novo usuário à lista
+      localStorage.setItem("users", JSON.stringify(users)); // Salva no localStorage
+
+      message.textContent = "Cadastro realizado com sucesso!"; // Mensagem de sucesso
+      message.className = "message success"; // Classe de sucesso
+
+      setTimeout(() => { // Após 2 segundos
+        registerForm.style.display = "none"; // Oculta registro
+        loginForm.style.display = "block"; // Mostra login
+        message.textContent = ""; // Limpa mensagem
+      }, 2000);
+    });
+  </script> <!-- Fim da seção de JavaScript -->
+
+</body>
+</html>
